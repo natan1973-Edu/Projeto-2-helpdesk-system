@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Help Desk</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="container">
+      <header class="topbar reveal">
+        <div>
+          <p class="eyebrow">Central de Suporte</p>
+          <h1>Help Desk</h1>
+        </div>
+        <div id="userInfo" class="user-info hidden"></div>
+      </header>
+
+      <section id="authSection" class="panel reveal">
+        <h2>Acesse sua conta</h2>
+        <div class="auth-grid">
+          <form id="loginForm" class="card">
+            <h3>Login</h3>
+            <label>
+              Email
+              <input type="email" name="email" required />
+            </label>
+            <label>
+              Senha
+              <input type="password" name="password" required />
+            </label>
+            <button type="submit">Entrar</button>
+          </form>
+
+          <form id="registerForm" class="card">
+            <h3>Cadastro</h3>
+            <label>
+              Nome
+              <input type="text" name="name" required />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" required />
+            </label>
+            <label>
+              Senha
+              <input type="password" name="password" required />
+            </label>
+            <button type="submit">Cadastrar</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="ticketSection" class="panel hidden reveal">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Painel</p>
+            <h2>Meus Chamados</h2>
+          </div>
+          <div class="panel-actions">
+            <label class="filter-wrap search-wrap" for="searchInput">
+              Buscar no titulo ou descricao
+              <input
+                id="searchInput"
+                type="text"
+                placeholder="Ex.: impressora, VPN, acesso..."
+              />
+            </label>
+            <label class="filter-wrap" for="statusFilter">
+              Filtrar por status
+              <select id="statusFilter">
+                <option value="todos">Todos</option>
+                <option value="aberto">Aberto</option>
+                <option value="em_andamento">Em andamento</option>
+                <option value="resolvido">Resolvido</option>
+              </select>
+            </label>
+            <button id="logoutBtn" class="ghost">Sair</button>
+          </div>
+        </div>
+
+        <div class="counter-grid">
+          <article class="counter-card">
+            <p>Total</p>
+            <strong id="countTotal">0</strong>
+          </article>
+          <article class="counter-card">
+            <p>Abertos</p>
+            <strong id="countAberto">0</strong>
+          </article>
+          <article class="counter-card">
+            <p>Em andamento</p>
+            <strong id="countAndamento">0</strong>
+          </article>
+          <article class="counter-card">
+            <p>Resolvidos</p>
+            <strong id="countResolvido">0</strong>
+          </article>
+        </div>
+
+        <form id="ticketForm" class="card">
+          <h3>Novo Chamado</h3>
+          <label>
+            Título
+            <input type="text" name="title" required />
+          </label>
+          <label>
+            Descrição
+            <textarea name="description" rows="4" required></textarea>
+          </label>
+          <button type="submit">Criar Chamado</button>
+        </form>
+
+        <div class="card list-card">
+          <h3>Lista</h3>
+          <ul id="ticketList" class="ticket-list"></ul>
+        </div>
+      </section>
+
+      <p id="message" class="message"></p>
+    </main>
+
+    <script src="/js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,3 @@
+node_modules/
+helpdesk.sqlite
+npm-debug.log*
